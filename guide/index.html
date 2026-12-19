@@ -144,12 +144,18 @@ dialog button{flex:none}
  section article:nth-of-type(7) p{max-width:56ch}
  section article:nth-of-type(7) .cap{margin:0}
 }
+
+.quick{display:flex;align-items:center;gap:23px;flex-wrap:wrap}
+#bytes{scroll-margin-top:20px}
+@media(max-width:750px){.quick{gap:16px}.quick a:first-child{display:none}}
+@media(max-width:570px){.quick a:nth-child(2){display:none}}
+@media(max-width:370px){.stamp{gap:3px}.stamp svg{width:23px}.quick a{font-size:10px}.stamp{font-size:9px}}
 </style>
 </head>
 <body>
 <header>
   <div class="stamp"><svg viewBox="0 0 38 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M3 26C12 26 5 6 13 6s2 20 10 20S25 6 34 6"/><path stroke="currentColor" stroke-width="2" d="M29 18l5 3m-6 2 4 3"/></svg>Independent projects</div>
-  <a href="https://machatter1.github.io/rattle-arcade/">Play Hognose ↗</a>
+  <nav class="quick" aria-label="Quick links"><a href="https://machatter1.github.io/rattle-arcade/">Play Hognose ↗</a><a href="#bytes">Native libraries ↓</a><a href="https://machatter1.github.io/rattle-queue/">Break the queue ↗</a></nav>
 </header>
 <main>
 <div class="head">
@@ -233,6 +239,7 @@ dialog button{flex:none}
     <div class="links">
       <a href="https://machatter1.github.io/rattle-time-machine/" class="try" aria-label="See results · Ouroboros">See results <span aria-hidden="true">↗</span></a>
       <button class="tour" type="button" aria-label="Tour Ouroboros" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="proof" href="https://machatter1.github.io/rattle-time-machine/resize-proof/">See the missing row ↗</a>
       <a class="source" aria-label="GitHub · Ouroboros" href="https://github.com/MacHatter1/rattle-time-machine">GitHub</a>
     </div></div>
   </article>
