@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Rattle Field Guide · Seven independent projects</title>
-<meta name="description" content="Play a programming puzzle, inspect a proof or edit a photo. Seven independent projects built around Anthropic’s Rattle language.">
+<title>The Rattle Field Guide · Eleven independent projects</title>
+<meta name="description" content="Play a programming puzzle, inspect a proof or edit a photo. Eleven independent projects built around Anthropic’s Rattle language.">
 <meta property="og:title" content="The Rattle Field Guide">
-<meta property="og:description" content="Seven interactive projects. Seven interactive projects. Six snakes from nature. One from mythology.">
+<meta property="og:description" content="Eleven interactive projects. Ten snakes from nature. One from mythology.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://machatter1.github.io/rattle-arcade/guide/field-guide.png">
-<meta property="og:image:alt" content="The Rattle Field Guide and seven illustrated snakes">
+<meta property="og:image:alt" content="The Rattle Field Guide and eleven illustrated snakes">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="field/hognose.svg">
@@ -138,6 +138,12 @@ button:disabled{opacity:.4;cursor:default}
 @media(prefers-reduced-motion:reduce){.picture:after{transition:none}}
 @media print{dialog,.links,aside a{display:none!important}}
 dialog button{flex:none}
+
+@media(min-width:921px){
+ section article:nth-of-type(7){display:grid;grid-column:1/-1;grid-template-columns:1fr 2.09fr;gap:clamp(18px,2.4vw,37px);border-block:1px solid var(--rule);padding-block:35px;align-items:center}
+ section article:nth-of-type(7) p{max-width:56ch}
+ section article:nth-of-type(7) .cap{margin:0}
+}
 </style>
 </head>
 <body>
@@ -147,12 +153,12 @@ dialog button{flex:none}
 </header>
 <main>
 <div class="head">
-  <div class="main-title"><h1>The Rattle <i>Field Guide</i></h1><p>Seven interactive projects. Six snakes from nature. One from mythology.</p></div>
+  <div class="main-title"><h1>The Rattle <i>Field Guide</i></h1><p>Eleven interactive projects. Ten snakes from nature. One from mythology.</p></div>
   <div class="controls" role="group" aria-label="Descriptions">
     <button type="button" aria-pressed="true">The tools</button><button type="button" aria-pressed="false">The snakes</button>
   </div>
 </div>
-<section aria-label="Seven Rattle projects">
+<section aria-label="Eleven Rattle projects">
   <article id="arcade" data-task="Rattle Arcade" data-base="https://machatter1.github.io/rattle-arcade/">
     <a class="picture" href="https://machatter1.github.io/rattle-arcade/" aria-label="Open Hognose" style="--color:#ffdcab"><img src="field/hognose.svg" alt="Orange hognose playing dead, with crosses for eyes"></a>
     <div class="copy"><div class="cap"><b>01</b> Rattle Arcade</div><h2>Hognose</h2>
@@ -222,12 +228,56 @@ dialog button{flex:none}
   <article id="time-machine" data-task="Rattle Time Machine" data-base="https://machatter1.github.io/rattle-time-machine/">
     <a class="picture" href="https://machatter1.github.io/rattle-time-machine/" aria-label="Open Ouroboros" style="--color:#d2dff8"><img src="field/ouroboros.svg" alt="A serpent encircling a clock, biting its tail"></a>
     <div class="copy"><div class="cap"><b>07</b> Rattle Time Machine</div><h2>Ouroboros</h2>
-    <p>Five AI refactors passed every public test. Compare each run with the original, then find the two deliberate edits that slipped past the tests.</p>
+    <p>Five AI refactors passed every public test. The comparison found no differences in those runs. See two deliberate edits the tests missed.</p>
     <p class="note" hidden>The <a href="https://dictionary.cambridge.org/us/dictionary/english/ouroboros">ouroboros</a> is a serpent eating its own tail. Follow a refactor all the way around and see if it brings you back to the same result.</p>
     <div class="links">
       <a href="https://machatter1.github.io/rattle-time-machine/" class="try" aria-label="See results · Ouroboros">See results <span aria-hidden="true">↗</span></a>
       <button class="tour" type="button" aria-label="Tour Ouroboros" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
       <a class="source" aria-label="GitHub · Ouroboros" href="https://github.com/MacHatter1/rattle-time-machine">GitHub</a>
+    </div></div>
+  </article>
+  <article id="bytes" data-task="Rattle Bytes" data-base="https://machatter1.github.io/rattle-bytes/">
+    <a class="picture" href="https://machatter1.github.io/rattle-bytes/" aria-label="Open Krait" style="--color:#bcdff8"><img src="field/krait.svg" alt="A navy and gold krait with regular bands"></a>
+    <div class="copy"><div class="cap"><b>08</b> Rattle Bytes</div><h2>Krait</h2>
+    <p>Read a packet in a native byte library. Cut the payload short and see which cursor moves.</p>
+    <p class="note" hidden>The <a href="https://www.nparks.gov.sg/florafaunaweb/fauna/2/4/245">banded krait</a> wears alternating dark and pale bands. In the packet inspector each colored band marks a field.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-bytes/" class="try" aria-label="Read bytes · Krait">Read bytes <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Krait" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Krait" href="https://github.com/MacHatter1/rattle-bytes">GitHub</a>
+    </div></div>
+  </article>
+  <article id="parse" data-task="Rattle Parse" data-base="https://machatter1.github.io/rattle-parse/">
+    <a class="picture" href="https://machatter1.github.io/rattle-parse/" aria-label="Open Ribbon" style="--color:#ebd4fa"><img src="field/ribbon.svg" alt="A lilac ribbon snake making two loops"></a>
+    <div class="copy"><div class="cap"><b>09</b> Rattle Parse</div><h2>Ribbon</h2>
+    <p>Build a record from five small parsers. Break a hex digit and follow the offsets.</p>
+    <p class="note" hidden>The <a href="https://museum.novascotia.ca/stories/eastern-ribbon-snake">eastern ribbon snake</a> has long, narrow stripes. The parser follows one line of bytes, moving only when a rule matches.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-parse/" class="try" aria-label="Parse · Ribbon">Parse <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Ribbon" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Ribbon" href="https://github.com/MacHatter1/rattle-parse">GitHub</a>
+    </div></div>
+  </article>
+  <article id="cli" data-task="Rattle CLI" data-base="https://machatter1.github.io/rattle-cli/">
+    <a class="picture" href="https://machatter1.github.io/rattle-cli/" aria-label="Open Coachwhip" style="--color:#c4e9d7"><img src="field/coachwhip.svg" alt="A slender snake with a braided tail curled beside a prompt"></a>
+    <div class="copy"><div class="cap"><b>10</b> Rattle CLI</div><h2>Coachwhip</h2>
+    <p>Turn a flag into a word with two dashes. Edit a command and see how the native example reads it.</p>
+    <p class="note" hidden>The <a href="https://www.floridamuseum.ufl.edu/florida-snake-id/snake/eastern-coachwhip/">coachwhip</a> gets its name from the braided look of its tail. Several command-line switches can fit inside one short argument.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-cli/" class="try" aria-label="Edit args · Coachwhip">Edit args <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Coachwhip" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Coachwhip" href="https://github.com/MacHatter1/rattle-cli">GitHub</a>
+    </div></div>
+  </article>
+  <article id="queue" data-task="Rattle Queue" data-base="https://machatter1.github.io/rattle-queue/">
+    <a class="picture" href="https://machatter1.github.io/rattle-queue/" aria-label="Open Diamondback" style="--color:#f8d595"><img src="field/diamondback.svg" alt="An amber rattlesnake with bold diamond markings"></a>
+    <div class="copy"><div class="cap"><b>11</b> Rattle Queue</div><h2>Diamondback</h2>
+    <p>Kill a worker mid-job and send an old receipt after a retry. See how a queue built with Krait, Ribbon and Coachwhip responds.</p>
+    <p class="note" hidden>The <a href="https://www.floridamuseum.ufl.edu/florida-snake-id/snake/eastern-diamond-backed-rattlesnake/">eastern diamondback</a> carries a chain of diamonds along its back. Follow one job through a chain of retries and look for the receipt that no longer belongs.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-queue/" class="try" aria-label="Break it · Diamondback">Break it <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Diamondback" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Diamondback" href="https://github.com/MacHatter1/rattle-queue">GitHub</a>
     </div></div>
   </article>
 </section>
@@ -363,6 +413,62 @@ dialog button{flex:none}
     [
       "Locate a changed pixel",
       "A second deliberate edit transposes a dither pattern. Step between changed pixels and inspect the bytes on both sides."
+    ]
+  ],
+  "bytes": [
+    [
+      "Read seven bytes",
+      "Krait reads one tag, a two-byte length and a four-byte payload. In little-endian order the payload is 0x12345678."
+    ],
+    [
+      "Cut off the last byte",
+      "The packet promises four payload bytes. Only three are available. The failed read leaves the cursor at offset 3."
+    ],
+    [
+      "Follow two cursors",
+      "Borrowing three bytes succeeds. Reading a four-byte integer inside that slice fails. The packet cursor is at 6 and the inner cursor stays at 0."
+    ]
+  ],
+  "parse": [
+    [
+      "Read a versioned record",
+      "The version is 07 in decimal. The payload is Af in hexadecimal, or 175. Each parser returns a new offset."
+    ],
+    [
+      "Break the second digit",
+      "The g at offset 5 is invalid in hexadecimal. The entire two-byte parser fails, so the caller keeps offset 4."
+    ],
+    [
+      "Reject a trailing byte",
+      "The fields are valid, but the final exclamation mark is still there. The end check rejects the record at offset 6."
+    ]
+  ],
+  "cli": [
+    [
+      "Find the separator",
+      "The first argument sets uppercase and the tag launch. After the separator, --night is just another word."
+    ],
+    [
+      "Remove the separator",
+      "Coachwhip reads --night as an option and rejects the unknown name. The command exits with code 1."
+    ],
+    [
+      "Keep a space inside a word",
+      "The tag contains an equals sign. The second argument contains a space. Both survive parsing intact."
+    ]
+  ],
+  "queue": [
+    [
+      "Kill a worker",
+      "Worker 1 disappears while holding job 101. Its lease still belongs to the stopped worker until tick 3."
+    ],
+    [
+      "Expire the lease",
+      "Job 101 returns to the tail of the queue behind 103. The next delivery will spend a second attempt."
+    ],
+    [
+      "Replay the stale receipt",
+      "Worker 2 holds job 101 on attempt 2. Worker 1’s old acknowledgement is rejected and the current lease stays intact."
     ]
   ]
 }
