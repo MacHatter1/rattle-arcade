@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rattle Field Guide · Seven independent projects</title>
+<meta name="description" content="Play a programming puzzle, inspect a proof or edit a photo. Seven independent projects built around Anthropic’s Rattle language.">
+<meta property="og:title" content="The Rattle Field Guide">
+<meta property="og:description" content="Seven interactive projects. Seven interactive projects. Six snakes from nature. One from mythology.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://machatter1.github.io/rattle-arcade/guide/field-guide.png">
+<meta property="og:image:alt" content="The Rattle Field Guide and seven illustrated snakes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="field/hognose.svg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#222921;--paper:#faf7ed;--rule:#c3c2ad;--muted:#576052}
+body{font:16px/1.48 "Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);margin:0 auto;max-width:1310px;padding:0 clamp(20px,6vw,84px)}
+a{color:inherit}
+header,header a,.head,footer,.cap,.stamp,.head>div,.bottom{display:flex;align-items:center;justify-content:space-between}
+header,footer,.cap,.bottom{font:500 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
+header{border-bottom:1px solid var(--ink);padding:20px 0;gap:8px}
+header a,.stamp{gap:9px;text-decoration:none}
+header a:hover,footer a:hover{text-decoration:underline}
+.stamp,.cap{text-transform:uppercase;letter-spacing:.09em;font-size:11.5px}
+.stamp svg{width:32px;height:26px}
+.head{padding:50px 0 38px;gap:25px;align-items:flex-end;flex-wrap:wrap}
+.main-title{display:block!important}
+h1,h2,p,h3{margin:0}
+h1{font:normal clamp(45px,5.25vw,76px)/1.03 Georgia,serif;letter-spacing:-.053em;text-wrap:balance}
+h1 i{letter-spacing:-.065em}
+.head p{margin-top:14px;color:var(--muted);font-size:17px}
+.controls{background-color:#eae9d9;border-radius:30px;padding:4px;gap:4px;flex-shrink:0}
+button{font:500 14px/1.25 "Helvetica Neue",Arial,sans-serif;background:none;border:0;color:inherit;padding:12px 17px;border-radius:22px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid #6b68c4;outline-offset:3px}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px clamp(18px,2.4vw,37px)}
+article{position:relative}
+.picture{position:relative;background:var(--color);overflow:hidden;border-radius:9px;display:grid;place-items:center;aspect-ratio:1.76}
+.picture img{height:auto;width:72%;display:block;transition:transform .25s}
+.picture:hover img{transform:translateY(-3px) rotate(-4deg)}
+.cap{justify-content:flex-start;color:#505645;margin-top:17px;gap:9px}
+.cap b{color:#252b23;font-weight:600}
+.cap b::after{content:"";display:inline-block;width:18px;height:1px;vertical-align:middle;margin-left:9px;background:var(--ink)}
+h2{font:normal clamp(35px,3.2vw,51px)/1.15 Georgia,serif;letter-spacing:-.05em;margin:6px 0 9px}
+article p{max-width:42ch;font-size:16.5px;line-height:1.42;letter-spacing:-.015em;color:#414938}
+[hidden]{display:none!important}
+.note a{text-decoration-thickness:1px;text-underline-offset:3px}
+section article:last-of-type{display:grid;grid-column:1/-1;grid-template-columns:1fr 2.09fr;gap:clamp(18px,2.4vw,37px);border-top:1px solid var(--rule);padding-top:34px;align-items:center}
+section article:last-of-type p{max-width:54ch}
+section article:last-of-type .cap{margin:0}
+footer{gap:13px;color:var(--muted);border-top:1px solid var(--ink);margin-top:42px;padding:19px 0 37px;flex-wrap:wrap}
+footer a{text-decoration:none}
+@media(max-width:920px){.head{padding:32px 0 26px}section{grid-template-columns:repeat(2,minmax(0,1fr))}section article:last-of-type{grid-template-columns:1fr 1fr}.head p{font-size:16px}.picture a{top:5px;right:5px;min-width:40px;line-height:40px}}
+@media(max-width:610px){section{grid-template-columns:1fr;gap:30px}section article:last-of-type{display:block;padding-top:0;border:0}section article:last-of-type .cap{margin-top:17px}header .stamp{letter-spacing:.025em;font-size:10px}header a{font-size:11px}h2{font-size:40px}.controls{width:100%}button{flex:1;font-size:14px;min-height:44px;padding:10px}.head{gap:18px}}
+@media(prefers-reduced-motion:reduce){.picture img{transition:none}.picture:hover img{transform:none}}
+@media print{header a,.picture a,.controls,footer a{display:none}*{print-color-adjust:exact}.note[hidden]{display:block!important}section article{break-inside:avoid}}
+header a{padding:8px 0}
+.controls{font-size:0}
+.picture{display:flex;text-decoration:none;justify-content:center;align-items:center}
+.picture:after{content:"↗";position:absolute;top:13px;right:14px;font:22px/1.2 Arial;transition:transform .2s}
+.picture:hover:after{transform:translate(2px,-2px)}
+article{display:flex;flex-direction:column}
+article .copy{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+article p{margin-bottom:17px;text-wrap:pretty}
+.links{display:flex;align-items:center;gap:clamp(13px,1.6vw,24px);margin-top:auto;flex-wrap:wrap}
+.links a,.links button,.open-demo{font:500 14px/1.35 "Helvetica Neue",Arial,sans-serif;text-decoration:none}
+.links a,.links button{padding:10px 0;display:inline-flex;align-items:center;gap:6px}
+.links a:first-child,.open-demo{padding:11px 16px;background:var(--ink);color:var(--paper);border-radius:7px;min-height:42px;display:inline-flex;align-items:center;gap:9px;justify-content:center}
+.links a:first-child:hover,.open-demo:hover{background:#435143}
+.links a:not(:first-child):hover,.links button:hover,aside a:hover{text-decoration:underline;text-underline-offset:4px}
+.links svg{width:16px;height:16px}
+.links .tour{border-radius:3px}
+article:last-of-type .copy{align-self:center}
+aside{margin-top:37px;border-top:1px solid var(--rule);padding-top:30px;display:grid;grid-template-columns:15fr 10fr;align-items:center;gap:25px}
+aside h2{font-size:clamp(27px,2.6vw,41px);margin:4px 0 10px}
+aside p{font-size:16px;max-width:61ch;color:var(--muted)}
+aside a{justify-self:end;display:inline-flex;align-items:center;font-size:15px;min-height:44px;text-decoration:none;gap:8px}
+aside a span{font-size:20px}
+footer{margin-top:30px}
+dialog{background:var(--paper);padding:0;border:none;border-radius:13px;color:inherit;width:min(1160px,95vw);max-height:95vh;max-height:95dvh}
+dialog::backdrop{background:rgb(16 22 18 / .72)}
+body:has(dialog[open]){overflow:hidden}
+.tour-top,.tour-steps,.tour-actions,.tour-title{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.tour-top{padding:12px 16px 12px 21px;border-bottom:1px solid var(--rule)}
+.tour-top h2{font:600 19px/1.25 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;margin:0}
+.tour-title img{height:34px;width:45px}
+#close{padding:0;width:42px;height:42px;font-size:26px;display:grid;place-items:center}
+#close:hover,.tour-steps button:hover:not(:disabled){background:#eae9d9}
+.tour-layout{display:grid;grid-template-columns:minmax(0,1fr) 294px;align-items:center}
+.tour-visual{min-height:0;background:#e8e9e1;display:flex;align-items:center;justify-content:center;position:relative}
+.tour-visual img{display:block;width:100%;max-height:calc(95dvh - 70px);object-fit:contain}
+.tour-visual a{display:block;cursor:zoom-in}
+#missing{padding:70px 20px;text-align:center}
+.tour-side{padding:25px;display:flex;flex-direction:column;gap:19px}
+.tour-side h3{font:normal clamp(28px,2.65vw,39px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+.tour-side p{font-size:16px;line-height:1.5;color:#414938}
+.tour-steps{justify-content:flex-start;gap:10px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.tour-steps button{font-size:20px;line-height:1;border:1px solid #a7ac98;width:44px;height:44px;padding:0}
+button:disabled{opacity:.4;cursor:default}
+.tour-actions{flex-direction:column;align-items:stretch}
+.tour-actions a:last-child{font-size:14px;padding:8px;text-align:center;text-underline-offset:4px}
+#progress{font:500 11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+@media(min-width:921px) and (max-width:1110px){.links{gap:12px}.links a:first-child{padding:10px 11px}.links a,.links button{font-size:13px}}
+@media(max-width:760px){
+ .tour-layout{grid-template-columns:1fr}
+ .tour-top{padding:5px 10px}
+ .tour-visual img{max-height:42dvh}
+ .tour-side{padding:16px 20px;gap:12px}
+ .tour-side h3{font-size:26px;margin:6px 0 9px}
+ .tour-side p{font-size:15px}
+ .tour-steps{border:0;padding:0}
+ .tour-actions{flex-direction:row;align-items:center;justify-content:space-between}
+ .tour-side{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+ #message{grid-column:1/3}
+ .tour-actions{justify-content:flex-end}
+ .tour-actions a:last-child{display:none}
+}
+@media(max-width:670px){
+ aside{grid-template-columns:1fr;gap:8px}
+ aside a{justify-self:start}
+ header{padding:11px 0}
+ .picture:after{top:11px;right:11px}
+ .links{gap:20px}
+ .links a,.links button{font-size:15px}
+ .links a:first-child{min-height:44px}
+}
+@media(max-width:395px){
+ .links{gap:11px}
+ .links a,.links button{font-size:14px}
+ .links a:first-child{padding:9px 12px}
+ .open-demo{padding:10px 11px;font-size:13px}
+ .tour-side{padding:14px}
+ .head p{font-size:15px}
+}
+@media(max-width:325px){.links svg{display:none}.tour-side{gap:8px}.tour-steps{gap:5px}}
+@media(prefers-reduced-motion:reduce){.picture:after{transition:none}}
+@media print{dialog,.links,aside a{display:none!important}}
+dialog button{flex:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="stamp"><svg viewBox="0 0 38 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M3 26C12 26 5 6 13 6s2 20 10 20S25 6 34 6"/><path stroke="currentColor" stroke-width="2" d="M29 18l5 3m-6 2 4 3"/></svg>Independent projects</div>
+  <a href="https://machatter1.github.io/rattle-arcade/">Play Hognose ↗</a>
+</header>
+<main>
+<div class="head">
+  <div class="main-title"><h1>The Rattle <i>Field Guide</i></h1><p>Seven interactive projects. Six snakes from nature. One from mythology.</p></div>
+  <div class="controls" role="group" aria-label="Descriptions">
+    <button type="button" aria-pressed="true">The tools</button><button type="button" aria-pressed="false">The snakes</button>
+  </div>
+</div>
+<section aria-label="Seven Rattle projects">
+  <article id="arcade" data-task="Rattle Arcade" data-base="https://machatter1.github.io/rattle-arcade/">
+    <a class="picture" href="https://machatter1.github.io/rattle-arcade/" aria-label="Open Hognose" style="--color:#ffdcab"><img src="field/hognose.svg" alt="Orange hognose playing dead, with crosses for eyes"></a>
+    <div class="copy"><div class="cap"><b>01</b> Rattle Arcade</div><h2>Hognose</h2>
+    <p>Find the bug that a proof permits. Repair the rule and replay every input across ten puzzles.</p>
+    <p class="note" hidden>A <a href="https://www.dnr.state.mn.us/reptiles_amphibians/easternhognosesnake.html">hognose</a> can roll over and play dead. A natural mascot for a game about being fooled.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-arcade/" class="try" aria-label="Play now · Hognose">Play now <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Hognose" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Hognose" href="https://github.com/MacHatter1/rattle-arcade">GitHub</a>
+    </div></div>
+  </article>
+  <article id="diff" data-task="Rattle Diff" data-base="https://machatter1.github.io/rattle-diff/">
+    <a class="picture" href="https://machatter1.github.io/rattle-diff/" aria-label="Open Twinspot" style="--color:#bde8da"><img src="field/twinspot.svg" alt="A green snake with paired dots and a plus and minus sign"></a>
+    <div class="copy"><div class="cap"><b>02</b> Rattle Diff</div><h2>Twinspot</h2>
+    <p>Compare two versions of a contract. Try a return value the change just made legal.</p>
+    <p class="note" hidden>The <a href="https://www.tucsonherpsociety.info/amphibians-reptiles/snakes/twin-spotted-rattlesnake/">twin-spotted rattlesnake</a> has two rows of markings along its back. Each pair is a tiny before and after.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-diff/" class="try" aria-label="Review · Twinspot">Review <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Twinspot" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Twinspot" href="https://github.com/MacHatter1/rattle-diff">GitHub</a>
+    </div></div>
+  </article>
+  <article id="image" data-task="Rattle Image" data-base="https://machatter1.github.io/rattle-image/">
+    <a class="picture" href="https://machatter1.github.io/rattle-image/" aria-label="Open Sunbeam" style="--color:#e0dcfe"><img src="field/sunbeam.svg" alt="An iridescent snake catching rainbow light"></a>
+    <div class="copy"><div class="cap"><b>03</b> Rattle Image</div><h2>Sunbeam</h2>
+    <p>Turn a photo into a two-color print. Pick a pixel to see where its color came from.</p>
+    <p class="note" hidden><a href="https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/sunbeam-snakes-xenopeltidae">Sunbeam snakes</a> have iridescent scales. Light turns a dark surface into a spectrum of colors.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-image/" class="try" aria-label="Edit photo · Sunbeam">Edit photo <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Sunbeam" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Sunbeam" href="https://github.com/MacHatter1/rattle-image">GitHub</a>
+    </div></div>
+  </article>
+  <article id="mutate" data-task="Rattle Mutate" data-base="https://machatter1.github.io/rattle-mutate/">
+    <a class="picture" href="https://machatter1.github.io/rattle-mutate/" aria-label="Open Kingsnake" style="--color:#f9c6bb"><img src="field/kingsnake.svg" alt="A crowned snake with repeating bands of scarlet, gold and black"></a>
+    <div class="copy"><div class="cap"><b>04</b> Rattle Mutate</div><h2>Kingsnake</h2>
+    <p>Edit the code and keep the contract. Inspect the four edits that survived verification.</p>
+    <p class="note" hidden>The <a href="https://www.floridamuseum.ufl.edu/florida-snake-id/snake/scarlet-kingsnake/">scarlet kingsnake</a> resembles a coral snake. The pattern is convincing until you look at the details.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-mutate/" class="try" aria-label="Test edits · Kingsnake">Test edits <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Kingsnake" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Kingsnake" href="https://github.com/MacHatter1/rattle-mutate">GitHub</a>
+    </div></div>
+  </article>
+  <article id="lens" data-task="Rattle Lens" data-base="https://machatter1.github.io/rattle-lens/">
+    <a class="picture" href="https://machatter1.github.io/rattle-lens/" aria-label="Open Boomslang" style="--color:#dbebb4"><img src="field/boomslang.svg" alt="A wide-eyed green snake wrapped around a branching graph"></a>
+    <div class="copy"><div class="cap"><b>05</b> Rattle Lens</div><h2>Boomslang</h2>
+    <p>Map the calls and contracts in a repository. See what the compiler checked and where you rely on trust.</p>
+    <p class="note" hidden>The <a href="https://www.sanbi.org/animal-of-the-week/boomslang/">boomslang</a> lives among branches and has strikingly large eyes. Its perch gives the map its shape.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-lens/" class="try" aria-label="Open map · Boomslang">Open map <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Boomslang" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Boomslang" href="https://github.com/MacHatter1/rattle-lens">GitHub</a>
+    </div></div>
+  </article>
+  <article id="debug" data-task="Rattle Debug" data-base="https://machatter1.github.io/rattle-debug/">
+    <a class="picture" href="https://machatter1.github.io/rattle-debug/" aria-label="Open Sidewinder" style="--color:#f9e4a8"><img src="field/sidewinder.svg" alt="A horned rattlesnake with broken tracks in the sand"></a>
+    <div class="copy"><div class="cap"><b>06</b> Rattle Debug</div><h2>Sidewinder</h2>
+    <p>Read a failed proof beside its source. Inspect the assumptions and the values the solver supplied.</p>
+    <p class="note" hidden>A <a href="https://www.nps.gov/deva/learn/nature/sidewinder.htm">sidewinder</a> leaves distinctive tracks in sand. You can follow its path even after it has moved on.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-debug/" class="try" aria-label="Debug · Sidewinder">Debug <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Sidewinder" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Sidewinder" href="https://github.com/MacHatter1/rattle-debug">GitHub</a>
+    </div></div>
+  </article>
+  <article id="time-machine" data-task="Rattle Time Machine" data-base="https://machatter1.github.io/rattle-time-machine/">
+    <a class="picture" href="https://machatter1.github.io/rattle-time-machine/" aria-label="Open Ouroboros" style="--color:#d2dff8"><img src="field/ouroboros.svg" alt="A serpent encircling a clock, biting its tail"></a>
+    <div class="copy"><div class="cap"><b>07</b> Rattle Time Machine</div><h2>Ouroboros</h2>
+    <p>Five AI refactors passed every public test. Compare each run with the original, then find the two deliberate edits that slipped past the tests.</p>
+    <p class="note" hidden>The <a href="https://dictionary.cambridge.org/us/dictionary/english/ouroboros">ouroboros</a> is a serpent eating its own tail. Follow a refactor all the way around and see if it brings you back to the same result.</p>
+    <div class="links">
+      <a href="https://machatter1.github.io/rattle-time-machine/" class="try" aria-label="See results · Ouroboros">See results <span aria-hidden="true">↗</span></a>
+      <button class="tour" type="button" aria-label="Tour Ouroboros" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path fill="currentColor" d="m8 7 5 3-5 3z"/></svg>Tour</button>
+      <a class="source" aria-label="GitHub · Ouroboros" href="https://github.com/MacHatter1/rattle-time-machine">GitHub</a>
+    </div></div>
+  </article>
+</section>
+<aside aria-label="Contract review">
+  <div><h2>What if we undid every fix?</h2><p>Twinspot compares the repaired and original rules in Hognose. Try an output the weaker rules allow in each of the ten puzzles.</p></div>
+  <a href="review/arcade.html">Review all ten changes <span aria-hidden="true">↗</span></a>
+</aside>
+</main>
+<footer>
+  <span>Independent software by <a href="https://github.com/MacHatter1">MacHatter1</a></span>
+  <a href="https://github.com/anthropics/rattle">Rattle language on GitHub ↗</a>
+</footer>
+<dialog aria-labelledby="tour-name">
+  <div class="tour-top">
+    <div class="tour-title"><img id="tour-art" alt=""><h2 id="tour-name">Tour</h2></div>
+    <button id="close" type="button" aria-label="Close tour" autofocus>×</button>
+  </div>
+  <div class="tour-layout">
+    <div class="tour-visual">
+      <a id="enlarge" target="_blank" rel="noopener" aria-label="Open the full screenshot in a new tab"><img id="scene" alt=""></a>
+      <p id="missing" hidden>The screenshot is unavailable. You can still open the demo.</p>
+    </div>
+    <div class="tour-side">
+      <div id="message" aria-live="polite" aria-atomic="true">
+        <span id="progress"></span><h3 id="step-title"></h3><p id="caption"></p>
+      </div>
+      <div class="tour-steps">
+        <button id="prev" type="button" aria-label="Previous step">←</button>
+        <button id="next" type="button" aria-label="Next step">→</button>
+      </div>
+      <div class="tour-actions">
+        <a class="open-demo" id="try">Open demo ↗</a>
+        <a id="code">View on GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script id="tours" type="application/json">
+{
+  "arcade": [
+    [
+      "Turn the brightness up",
+      "The promise says brightness stays at or below 224. Push the signal past 224 and look at the city."
+    ],
+    [
+      "Find the loophole",
+      "At 255, the faulty program returns zero. That satisfies the limit, even though the lights have gone out."
+    ],
+    [
+      "Repair the rule",
+      "Choose the smaller of the signal and the cap. All 256 inputs now produce the intended result."
+    ]
+  ],
+  "diff": [
+    [
+      "Try a forbidden output",
+      "A change removes the clamp’s exact behavior. With an input of 128, returning zero now satisfies the new contract."
+    ],
+    [
+      "Check the caller",
+      "An input of 254 used to meet the function’s requirement. Tightening the bound to 240 excludes it."
+    ],
+    [
+      "Track what goes unchecked",
+      "The build switches proof checks off. Twinspot flags the change even though it sits outside the function."
+    ]
+  ],
+  "image": [
+    [
+      "Move the divider",
+      "Compare the original landscape with a two-color print. All the image processing in this studio happens locally."
+    ],
+    [
+      "Switch the palette",
+      "Dither uses a repeating tile to choose between two colors. Here the same mountain is rendered in the Acid palette."
+    ],
+    [
+      "Follow one pixel",
+      "Pick a point in the output. See its input color, computed brightness and final bytes beside the Rattle code."
+    ]
+  ],
+  "mutate": [
+    [
+      "Keep the contract",
+      "A one-line edit returns zero above the volume cap. The verifier accepts it because the promise only limits maximum volume."
+    ],
+    [
+      "Replay the first difference",
+      "At input 97 the original returns 96. The edit returns zero. They diverge on 159 of the 256 possible inputs."
+    ],
+    [
+      "Read the rejection",
+      "The stronger limiter states exactly what to return. The same edit leaves an open proof obligation."
+    ]
+  ],
+  "lens": [
+    [
+      "Start at a function",
+      "The map follows the duotone kernel through its callers and dependencies. The graph comes from source analysis."
+    ],
+    [
+      "Check the impact",
+      "Select adjust and follow its callers. This is a list of places to review if the brightness calculation changes."
+    ],
+    [
+      "Identify a trust boundary",
+      "The meter example uses a foreign function. Inspect the declaration and distinguish inferred links from compiler evidence."
+    ]
+  ],
+  "debug": [
+    [
+      "Open a real failure",
+      "Rattle reports a signal of 226 and a result of zero. The return condition requires 224."
+    ],
+    [
+      "Follow the assumptions",
+      "Move between goals in the same function. The available assumptions change with the branch being proved."
+    ],
+    [
+      "Notice missing evidence",
+      "An open goal can lack concrete values. The explorer shows the obligation and leaves the example empty."
+    ]
+  ],
+  "time-machine": [
+    [
+      "Five attempts, one task",
+      "All five runs of the same model passed 12 tests. Each matched the original on 33,886 comparisons. The three controls are separate."
+    ],
+    [
+      "Find a missing row",
+      "A deliberate change rounds height down. The public tests still pass. The new image has only one row where the original had two."
+    ],
+    [
+      "Locate a changed pixel",
+      "A second deliberate edit transposes a dither pattern. Step between changed pixels and inspect the bytes on both sides."
+    ]
+  ]
+}
+</script>
+<script>
+const controls=document.querySelectorAll('.controls button')
+controls.forEach((btn,i)=>btn.addEventListener('click',()=>{
+  for(const option of controls)option.setAttribute('aria-pressed',String(btn===option))
+  for(const p of document.querySelectorAll('article p'))p.hidden=p.classList.contains('note')!==(i===1)
+}))
+const $=id=>document.getElementById(id)
+const dialog=document.querySelector('dialog')
+const tours=JSON.parse($('tours').textContent)
+const scene=$('scene')
+let current
+let step=0
+let opener
+function setAddress(fragment){
+  try { history.replaceState(null,'',location.href.split('#')[0]+fragment) } catch {}
+}
+function visit(slug,index){
+  if(!Object.hasOwn(tours,slug)||index<0||index>=tours[slug].length)return
+  const card=$(slug)
+  current=slug
+  step=index
+  const [title,caption]=tours[slug][index]
+  const url=card.dataset.base+'docs/tour/'+(index+1)+'.webp'
+  $('tour-name').textContent=card.querySelector('h2').textContent+' · '+card.dataset.task
+  $('tour-art').src=card.querySelector('.picture img').src
+  $('progress').textContent='Step '+(index+1)+' of '+tours[slug].length
+  $('step-title').textContent=title
+  $('caption').textContent=caption
+  $('enlarge').href=url
+  $('enlarge').hidden=false
+  $('missing').hidden=true
+  scene.src=url
+  scene.alt=card.querySelector('h2').textContent+' · '+title
+  $('try').href=card.querySelector('.try').href
+  $('code').href=card.querySelector('.source').href
+  const focus=document.activeElement
+  $('prev').disabled=index===0
+  $('next').disabled=index===tours[slug].length-1
+  if(!dialog.open)dialog.showModal()
+  if(focus===$('next') && $('next').disabled)$('prev').focus()
+  if(focus===$('prev') && $('prev').disabled)$('next').focus()
+  setAddress('#'+slug+'/'+(index+1))
+}
+function byHash(){
+  const match=location.hash.match(/^#([a-z-]+)\/([1-3])$/)
+  if(match&&Object.hasOwn(tours,match[1])) visit(match[1],Number(match[2])-1)
+  else if(dialog.open)closeTour()
+}
+scene.addEventListener('error',()=>{$('enlarge').hidden=true;$('missing').hidden=false})
+$('prev').onclick=()=>visit(current,step-1)
+$('next').onclick=()=>visit(current,step+1)
+function closeTour(){
+  dialog.close()
+  if(location.hash.includes('/'))setAddress('')
+  if(opener) opener.focus({preventScroll:true})
+  opener=null
+}
+$('close').onclick=closeTour
+dialog.addEventListener('cancel',event=>{event.preventDefault();closeTour()})
+dialog.addEventListener('click',event=>{
+  if(event.target!==dialog)return
+  const b=dialog.getBoundingClientRect()
+  if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)closeTour()
+})
+dialog.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey)return
+  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+    event.preventDefault()
+    visit(current,step+(event.key==='ArrowRight'?1:-1))
+  }
+})
+for(const button of document.querySelectorAll('.tour')){
+  button.addEventListener('click',()=>{opener=button;visit(button.closest('article').id,0)})
+}
+window.addEventListener('hashchange',byHash)
+byHash()
+</script>
+</body>
+</html>

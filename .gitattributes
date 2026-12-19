@@ -2,5 +2,7 @@
 *.gif binary
 *.png binary
 *.jpg binary
+*.webp binary
 *.woff2 binary
 game/programs.js linguist-generated=true
+guide/review/arcade.html linguist-generated=true

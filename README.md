@@ -21,6 +21,10 @@ The ten levels are open from the start. Progress stays on your device. Sound is 
 
 **Share** creates a level challenge, a specific set of inputs or a scorecard. You can save a 1200 × 630 PNG locally. On a public static host, shared text includes a link to the same level. Local files generate a fragment without exposing a path on your machine.
 
+## What if we undo all ten fixes?
+
+[Inspect the comparison in Twinspot](https://machatter1.github.io/rattle-arcade/guide/review/arcade.html). For each level, it pairs the repaired rule with the weaker original. A slider shows which return values the change admits. The [Field Guide](https://machatter1.github.io/rattle-arcade/guide/) also has short tours of the game and related tools.
+
 ## A one-line loophole
 
 The first level promises that the city lights never exceed 224 units of brightness.
@@ -76,3 +80,7 @@ Have a contract that admits a surprisingly bad answer? [Design a level](CONTRIBU
 This independent educational project uses an unaudited research preview with [known limitations](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md). Run native tools only on code and build inputs you trust.
 
 Original code and art are [MIT licensed](LICENSE). The bundled Latin fonts [Space Grotesk](assets/space-grotesk-LICENSE.txt) and [Pixelify Sans](assets/pixelify-sans-LICENSE.txt) each use the SIL Open Font License 1.1.
+
+---
+
+[Three-step tour](https://machatter1.github.io/rattle-arcade/guide/#arcade/1) · [Rattle Field Guide](https://machatter1.github.io/rattle-arcade/guide/) · [Related project · Twinspot (Rattle Diff)](https://github.com/MacHatter1/rattle-diff)
