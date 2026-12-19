@@ -1,0 +1,116 @@
+//! Emit raw weak/fixed byte pairs in level order, last input varying fastest.
+//! The browser reads the same bytes from game/programs.js.
+
+use std::io::{self, Write};
+
+#[unconfined]
+fn emit(weak: u8, fixed: u8) {
+    io::stdout().write_all(&[weak, fixed]).unwrap();
+}
+
+#[unconfined]
+fn neon() {
+    for i in 0..256u16 {
+        let x = i as u8;
+        emit(arcade::neon_weak(x), arcade::neon_fixed(x));
+    }
+}
+
+#[unconfined]
+fn cargo() {
+    for r in 1..10u8 {
+        for b in 1..10u8 {
+            emit(arcade::cargo_weak(r, b), arcade::cargo_fixed(r, b));
+        }
+    }
+}
+
+#[unconfined]
+fn club() {
+    for age in 0..25u8 {
+        for band in 0..2u8 {
+            emit(arcade::club_weak(age, band), arcade::club_fixed(age, band));
+        }
+    }
+}
+
+#[unconfined]
+fn tower() {
+    for floor in 0..9u8 {
+        for target in 0..9u8 {
+            emit(arcade::tower_weak(floor, target), arcade::tower_fixed(floor, target));
+        }
+    }
+}
+
+#[unconfined]
+fn pirate() {
+    for coins in 0..33u8 {
+        emit(arcade::pirate_weak(coins), arcade::pirate_fixed(coins));
+    }
+}
+
+#[unconfined]
+fn beat() {
+    for b in 0..8u8 {
+        for s in 1..5u8 {
+            emit(arcade::beat_weak(b, s), arcade::beat_fixed(b, s));
+        }
+    }
+}
+
+#[unconfined]
+fn coral() {
+    for n in 1..10u8 {
+        for s in 1..10u8 {
+            for d in 0..2u8 {
+                emit(arcade::coral_weak(n, s, d), arcade::coral_fixed(n, s, d));
+            }
+        }
+    }
+}
+
+#[unconfined]
+fn race() {
+    for r in 1..13u8 {
+        for b in 1..13u8 {
+            for c in 0..2u8 {
+                emit(arcade::race_weak(r, b, c), arcade::race_fixed(r, b, c));
+            }
+        }
+    }
+}
+
+#[unconfined]
+fn budget() {
+    for spent in 0..101u8 {
+        for ask in 0..51u8 {
+            emit(arcade::budget_weak(spent, ask), arcade::budget_fixed(spent, ask));
+        }
+    }
+}
+
+#[unconfined]
+fn core_fan() {
+    for h in 0..101u8 {
+        for p in 0..2u8 {
+            for f in 0..2u8 {
+                emit(arcade::core_weak(h, p, f), arcade::core_fixed(h, p, f));
+            }
+        }
+    }
+}
+
+#[unconfined]
+fn main() {
+    neon();
+    cargo();
+    club();
+    tower();
+    pirate();
+    beat();
+    coral();
+    race();
+    budget();
+    core_fan();
+}

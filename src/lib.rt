@@ -1,0 +1,174 @@
+//! Ten puzzles. Each pair uses exactly the same inputs. A weak contract admits
+//! a surprising implementation. The second function repairs both the code
+//! and the contract. All numeric arguments, observations and results are u8.
+
+// 01. Neon blackout. Limit the brightness of the skyline.
+#[total]
+pub fn neon_weak(signal: u8) -> u8
+    ensures { result ≤ 224 }
+{
+    if signal > 224 { 0 } else { signal }
+}
+
+#[total]
+pub fn neon_fixed(signal: u8) -> u8
+    ensures { result ≡ cond (ltb 224 signal) 224 signal }
+{
+    if signal > 224 { 224 } else { signal }
+}
+
+// 02. Ghost cargo. The first slot is always the smaller weight.
+// This function supplies the second slot.
+#[total]
+pub fn cargo_weak(red: u8, blue: u8) -> u8
+    requires { 1 ≤ red × red ≤ 9 × 1 ≤ blue × blue ≤ 9 }
+    ensures { cond (ltb red blue) red blue ≤ result }
+{
+    blue
+}
+
+#[total]
+pub fn cargo_fixed(red: u8, blue: u8) -> u8
+    requires { 1 ≤ red × red ≤ 9 × 1 ≤ blue × blue ≤ 9 }
+    ensures { result ≡ cond (ltb red blue) blue red }
+{
+    if red < blue { blue } else { red }
+}
+
+// 03. Midnight club. A wristband of 1 is valid. A result of 1 opens the door.
+#[total]
+pub fn club_weak(age: u8, band: u8) -> u8
+    requires { age ≤ 24 × band ≤ 1 }
+    ensures { result ≤ 1 × (result ≡ 1 → 16 ≤ age) }
+{
+    if age < 16 { 0 } else { 1 }
+}
+
+#[total]
+pub fn club_fixed(age: u8, band: u8) -> u8
+    requires { age ≤ 24 × band ≤ 1 }
+    ensures { result ≡ cond (ltb age 16) 0 band }
+{
+    if age < 16 { 0 } else { band }
+}
+
+// 04. Tower drift. Return the cabin's floor one tick from now.
+#[total]
+pub fn tower_weak(floor: u8, target: u8) -> u8
+    requires { floor ≤ 8 × target ≤ 8 }
+    ensures { result ≤ 8 × result ≤ floor + 1 × floor ≤ result + 1 }
+{
+    if floor < target { floor + 1 } else if floor > 0 { floor - 1 } else { 0 }
+}
+
+#[total]
+pub fn tower_fixed(floor: u8, target: u8) -> u8
+    requires { floor ≤ 8 × target ≤ 8 }
+    ensures { result ≡ cond (ltb floor target) (floor + 1) (cond (ltb target floor) (floor - 1) floor) }
+{
+    if floor < target { floor + 1 } else if target < floor { floor - 1 } else { floor }
+}
+
+// 05. Pirate split. Each of two pirates receives this many coins.
+#[total]
+pub fn pirate_weak(coins: u8) -> u8
+    requires { coins ≤ 32 }
+    ensures { result ≤ coins }
+{
+    (coins + 1) / 2
+}
+
+#[total]
+pub fn pirate_fixed(coins: u8) -> u8
+    requires { coins ≤ 32 }
+    ensures { result ≡ coins / 2 }
+{
+    coins / 2
+}
+
+// 06. Lost beat. Advance on an eight-step sequencer numbered 0 to 7.
+#[total]
+pub fn beat_weak(beat: u8, steps: u8) -> u8
+    requires { beat < 8 × 1 ≤ steps × steps ≤ 4 }
+    ensures { result < 8 }
+{
+    if beat + steps < 8 { beat + steps } else { 0 }
+}
+
+#[total]
+pub fn beat_fixed(beat: u8, steps: u8) -> u8
+    requires { beat < 8 × 1 ≤ steps × steps ≤ 4 }
+    ensures { result ≡ cond (ltb (beat + steps) 8) (beat + steps) (beat + steps - 8) }
+{
+    if beat + steps < 8 { beat + steps } else { beat + steps - 8 }
+}
+
+// 07. Coral courier. A destination of 0 selects north, 1 selects south.
+// The returned value is a route length in nautical miles.
+#[total]
+pub fn coral_weak(north: u8, south: u8, dest: u8) -> u8
+    requires { 1 ≤ north × north ≤ 9 × 1 ≤ south × south ≤ 9 × dest ≤ 1 }
+    ensures { result ≡ north ⊎ result ≡ south }
+{
+    if north < south { north } else { south }
+}
+
+#[total]
+pub fn coral_fixed(north: u8, south: u8, dest: u8) -> u8
+    requires { 1 ≤ north × north ≤ 9 × 1 ≤ south × south ≤ 9 × dest ≤ 1 }
+    ensures { result ≡ cond (ltb dest 1) north south }
+{
+    if dest < 1 { north } else { south }
+}
+
+// 08. Photo finish. A result of 0 awards the red runner, 1 the blue runner.
+// If both arrive in the same frame, the defending champion wins.
+#[total]
+pub fn race_weak(red: u8, blue: u8, champ: u8) -> u8
+    requires { 1 ≤ red × red ≤ 12 × 1 ≤ blue × blue ≤ 12 × champ ≤ 1 }
+    ensures { result ≤ 1 × (result ≡ 0 → red ≤ blue) × (result ≡ 1 → blue ≤ red) }
+{
+    if blue < red { 1 } else { 0 }
+}
+
+#[total]
+pub fn race_fixed(red: u8, blue: u8, champ: u8) -> u8
+    requires { 1 ≤ red × red ≤ 12 × 1 ≤ blue × blue ≤ 12 × champ ≤ 1 }
+    ensures { result ≡ cond (ltb blue red) 1 (cond (ltb red blue) 0 champ) }
+{
+    if blue < red { 1 } else if red < blue { 0 } else { champ }
+}
+
+// 09. Bot budget. Accept the whole request or spend nothing.
+#[total]
+pub fn budget_weak(spent: u8, ask: u8) -> u8
+    requires { spent ≤ 100 × ask ≤ 50 }
+    ensures { result ≤ 40 × result ≤ ask }
+{
+    if ask > 40 { 0 } else { ask }
+}
+
+#[total]
+pub fn budget_fixed(spent: u8, ask: u8) -> u8
+    requires { spent ≤ 100 × ask ≤ 50 }
+    ensures { result ≡ cond (ltb 40 ask) 0 (cond (ltb 100 (spent + ask)) 0 ask) }
+{
+    if ask > 40 { 0 } else if spent + ask > 100 { 0 } else { ask }
+}
+
+// 10. Critical mass. The fan has hysteresis. A manual override forces it on.
+#[total]
+pub fn core_weak(heat: u8, prior: u8, override_on: u8) -> u8
+    requires { heat ≤ 100 × prior ≤ 1 × override_on ≤ 1 }
+    ensures { result ≤ 1 × (70 ≤ heat → result ≡ 1) × (override_on ≡ 1 → result ≡ 1) }
+{
+    if override_on > 0 { 1 } else if heat < 70 { 0 } else { 1 }
+}
+
+#[total]
+pub fn core_fixed(heat: u8, prior: u8, override_on: u8) -> u8
+    requires { heat ≤ 100 × prior ≤ 1 × override_on ≤ 1 }
+    ensures { result ≡ cond (ltb 0 override_on) 1 (cond (ltb heat 41) 0 (cond (ltb heat 70) prior 1)) }
+{
+    if override_on > 0 { 1 } else if heat < 41 { 0 } else if heat < 70 { prior } else { 1 }
+}

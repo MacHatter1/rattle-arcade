@@ -1,0 +1,20 @@
+{
+  "name": "rattle-arcade",
+  "version": "1.0.0",
+  "description": "Ten playable Rattle contract puzzles, with an offline browser client and native replay checks.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "test:browser": "node --test test/browser.cjs",
+    "check:catalog": "node scripts/catalog.mjs --check",
+    "test:native": "bash scripts/verify.sh"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}

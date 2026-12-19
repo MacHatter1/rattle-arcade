@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101019">
+  <meta name="description" content="Ten playable Rattle puzzles. Find the bug a contract lets through, then fix the guarantee. No installation or sign-in.">
+  <link rel="icon" href="assets/hognose.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="game/styles.css">
+  <title>Hognose · Rattle Arcade</title>
+  <script defer src="game/levels.js"></script>
+  <script defer src="game/programs.js"></script>
+  <script defer src="game/engine.js"></script>
+  <script defer src="game/pixels.js"></script>
+  <script defer src="game/neon.js"></script>
+  <script defer src="game/districts.js"></script>
+  <script defer src="game/islands.js"></script>
+  <script defer src="game/finals.js"></script>
+  <script defer src="game/cards.js"></script>
+  <script defer src="game/app.js"></script>
+  <meta property="og:title" content="Hognose · Rattle Arcade">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Ten playable Rattle puzzles. Find a bug the proof permits, repair the contract and replay every input.">
+  <meta property="og:image" content="https://machatter1.github.io/rattle-arcade/docs/social.png">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="help-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3c-1.1.9-2 1.1-2 2.7M12 17h.01"/></symbol>
+    <symbol id="voice-icon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q2 3 0 6M19 6q5 6 0 12"/></symbol>
+    <symbol id="mute-icon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5M16 15l5-5"/></symbol>
+    <symbol id="share-icon" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 11H4v9h16v-9h-1"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor" stroke-width="1"/></symbol>
+    <symbol id="check-icon" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" stroke-width="2.5"/></symbol>
+    <symbol id="code-icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="bulb-icon" viewBox="0 0 24 24"><path d="M9 17v-1C9 14 5 13 5 9a7 7 0 1 1 14 0c0 4-4 5-4 7v1zM10 21h4"/></symbol>
+    <symbol id="plus-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus-icon" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="again-icon" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
+    <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4q0-1-2-1H5q-2 0-2 2v9q0 2 2 2"/></symbol>
+    <symbol id="shield-icon" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 6-8 11-8-5-8-11V5zm-4 9 3 3 5-5"/></symbol>
+    <symbol id="cup-icon" viewBox="0 0 24 24"><path d="M6 4h12v5c0 4-3 7-6 7s-6-3-6-7zm0 2H2q0 6 5 6M18 6h4q0 6-5 6M12 16v4M7 21h10"/></symbol>
+    <symbol id="save-icon" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  </svg>
+  <a class="skip" href="#puzzle">Skip to puzzle</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand"><img src="assets/hognose.svg" alt="" width="43" height="43"><span>Hog<em>nose</em></span></div>
+      <div class="tools">
+        <button class="progress" id="progress" title="View progress">
+          <svg class="ico" aria-hidden="true"><use href="#cup-icon"/></svg>
+          <span id="total">0 / 10</span> <span class="long">fixed</span>
+        </button>
+        <div class="separator"></div>
+        <button id="sound" class="icon-button" aria-label="Sound effects" aria-pressed="false" title="Turn sound on"><svg class="ico" aria-hidden="true"><use href="#mute-icon"/></svg></button>
+        <button id="help" class="quiet" aria-label="How to play" title="How to play"><svg class="ico" aria-hidden="true"><use href="#help-icon"/></svg><span class="long">How to play</span></button>
+        <button id="share" class="outline" aria-label="Share" title="Share"><svg class="ico" aria-hidden="true"><use href="#share-icon"/></svg><span class="long">Share</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to play these puzzles. The <a href="src/lib.rt">Rattle source</a> is available offline.</noscript>
+    <section class="stage" aria-label="Current challenge">
+      <div class="scene">
+        <div class="display">
+          <canvas id="art" width="320" height="192" role="img" aria-label="Arcade illustration"></canvas>
+          <div id="blackout" hidden><span>Signal lost</span></div>
+          <button id="motion" class="icon-button" aria-label="Pause animation" title="Pause animation"><svg class="ico" aria-hidden="true"><use href="#pause-icon"/></svg></button>
+        </div>
+        <dl class="readout">
+          <div><dt id="result-label">Output</dt><dd id="result">—</dd></div>
+          <div><dt>Expected</dt><dd id="expected">—</dd></div>
+          <div><dt id="contract-label">Contract</dt><dd id="holds"><svg class="ico" aria-hidden="true"><use href="#check-icon"/></svg>Holds</dd></div>
+        </dl>
+        <p class="sr" id="live" role="status"></p>
+        <div id="compare" class="compare" hidden>
+          <button id="original" aria-pressed="false">Original</button>
+          <button id="patched" aria-pressed="true">Fixed</button>
+        </div>
+      </div>
+      <article id="puzzle" tabindex="-1" aria-labelledby="title">
+        <div class="eyebrow">
+          <span id="level-label">Level 01</span>
+          <span id="difficulty"></span>
+        </div>
+        <h1 id="title"></h1>
+        <div id="content"></div>
+        <p id="feedback" role="status"></p>
+      </article>
+    </section>
+    <nav aria-label="Level select">
+      <div class="levels-heading">
+        <h2>Level select</h2>
+        <span id="hover-name" aria-hidden="true"></span>
+      </div>
+      <div id="levels"></div>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <div><button id="about">About Rattle</button><span class="dot">·</span><span id="storage">Progress saved on this device</span></div>
+    <button id="reset">Reset progress</button>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h2 id="dialog-title"></h2>
+      <button id="close" class="icon-button" aria-label="Close" autofocus><svg class="ico" aria-hidden="true"><use href="#close-icon"/></svg></button>
+    </div>
+    <div id="dialog-body"></div>
+    <p id="notice" role="status"></p>
+  </dialog>
+</body>
+</html>
